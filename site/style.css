@@ -1100,14 +1100,11 @@ footer span {
   height: 100%;
   display: block;
 }
-.shots,
-.expand {
+.shots {
   position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-.shots {
   inset: 0;
   gap: 1%;
   background: radial-gradient(ellipse at center, #202849, #090c19);
@@ -1123,100 +1120,12 @@ footer span {
 .shots img:not(:only-child) {
   max-width: 49%;
 }
-.expand {
-  bottom: 12px;
-  right: 12px;
-  width: 35px;
-  height: 35px;
-  color: #eef0ff;
-  background: #0a0e1dcc;
-  border: 1px solid #939ac35e;
-  border-radius: 8px;
-}
-@media (hover: hover) {
-  .portfolio article:hover .shots {
-    opacity: 1;
-  }
-}
-.preview:focus-visible .shots {
+.preview[aria-pressed="true"] .shots {
   opacity: 1;
-}
-html:has(dialog[open]) {
-  overflow: hidden;
-}
-#gallery {
-  background: #0d101e;
-  color: inherit;
-  border: 1px solid #34374b;
-  border-radius: 16px;
-  padding: 0;
-  width: min(1050px, 94vw);
-  max-width: none;
-  max-height: 95dvh;
-}
-#gallery::backdrop {
-  background: #03040bd9;
-  backdrop-filter: blur(9px);
-}
-.gallery-head,
-.gallery-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 14px 20px;
-}
-.gallery-head h2 {
-  font-size: clamp(18px, 2vw, 25px);
-  letter-spacing: -0.035em;
-  margin: 0;
-}
-#gallery button {
-  border-radius: 50%;
-  border: 1px solid #34374b;
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-}
-#gallery button:hover {
-  background: #252c4c;
-  color: var(--cyan);
-}
-.gallery-image {
-  display: grid;
-  place-items: center;
-  background: #060710;
-}
-.gallery-image img {
-  display: block;
-  width: 100%;
-  height: min(61dvh, 620px);
-  object-fit: contain;
-}
-.gallery-foot p {
-  font-size: 15px;
-  text-align: center;
 }
 @media (max-width: 760px) {
   .view-hint {
     margin: -12px 0 22px;
     font-size: 14px;
-  }
-  .gallery-foot,
-  .gallery-head {
-    padding: 12px;
-    gap: 10px;
-  }
-  .gallery-foot p {
-    font-size: 13px;
-  }
-  .gallery-image img {
-    height: min(85vw, 55dvh);
-  }
-  .expand {
-    bottom: 8px;
-    right: 8px;
   }
 }

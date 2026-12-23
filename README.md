@@ -48,7 +48,7 @@ The original QuarkOwl logo is unchanged. The three mathematical forms are pre-re
 
 ### Selected work
 
-The project cards show an illustration by default and reveal a real project image on hover or keyboard focus. Tap or click the image for the full gallery. Arrow keys switch images and Escape closes it. Product screenshots and project graphics are bundled locally in `site/assets/work/`.
+Hover over a project image to preview the screenshot. Click, tap or use Enter or Space to switch images in place. Product screenshots and project graphics are bundled locally in `site/assets/work/`.
 
 - [Zhiva medical viewer](https://zhiva.org/products/2021/06/medical-image-viewer) — lung segmentation example.
 - [Sargent-Disc CrewStart](https://www.digitalproductionoffice.com/products-services/crewstart/features/) — document templates and field mapping.

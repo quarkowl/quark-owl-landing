@@ -38,44 +38,25 @@ document.querySelector(".prev").onclick = () => cycle(-1);
 document.querySelector(".next").onclick = () => cycle(1);
 document.querySelector("figcaption").hidden = false;
 
-const gallery = document.querySelector("#gallery");
-const slides = [...document.querySelectorAll(".shots img")];
-const showSlide = (index) => {
-  const next = slides[index];
-  const image = gallery.querySelector("img");
-  image.src = next.src;
-  image.alt = next.alt;
-  gallery.querySelector("h2").textContent = next
-    .closest("article")
-    .querySelector("h3").textContent;
-  gallery.querySelector("p").textContent =
-    index + 1 + " / " + slides.length + " · " + next.alt;
-};
-if (gallery.showModal) {
-  let active = 0;
-  const go = (direction) => {
-    active = (active + direction + slides.length) % slides.length;
-    showSlide(active);
-  };
-  document.querySelectorAll(".preview").forEach((link) => {
-    link.setAttribute("aria-haspopup", "dialog");
-    link.addEventListener("click", (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
-        return;
-      event.preventDefault();
-      active = slides.indexOf(link.querySelector(".shots img"));
-      showSlide(active);
-      gallery.showModal();
-    });
+// A short delay keeps a quick mouse click from toggling the hover preview twice.
+document.querySelectorAll(".preview").forEach((button) => {
+  let hoverTimer;
+  let temporary = false;
+  button.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "mouse" || button.ariaPressed === "true") return;
+    hoverTimer = setTimeout(() => {
+      temporary = true;
+      button.ariaPressed = "true";
+    }, 140);
   });
-  gallery.querySelector(".back").onclick = () => go(-1);
-  gallery.querySelector(".forward").onclick = () => go(1);
-  gallery.querySelector(".close").onclick = () => gallery.close();
-  gallery.addEventListener("click", (event) => {
-    if (event.target === gallery) gallery.close();
+  button.addEventListener("pointerleave", () => {
+    clearTimeout(hoverTimer);
+    if (temporary) button.ariaPressed = "false";
+    temporary = false;
   });
-  gallery.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowRight") go(1);
-    if (event.key === "ArrowLeft") go(-1);
+  button.addEventListener("click", () => {
+    clearTimeout(hoverTimer);
+    temporary = false;
+    button.ariaPressed = String(button.ariaPressed !== "true");
   });
-}
+});

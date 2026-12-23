@@ -140,36 +140,32 @@
       <section id="work" class="wrap section">
         <p class="label">Portfolio</p>
         <h2>Selected work<span>.</span></h2>
-        <p class="view-hint">Select a project image to view the screenshots.</p>
+        <p class="view-hint">
+          Select a project image to switch between the illustration and
+          screenshot.
+        </p>
         <div class="portfolio">
           <article>
-            <a
+            <button
+              type="button"
               class="preview"
-              aria-label="View Zhiva screenshots"
-              href="assets/work/zhiva.webp"
-              ><img
+              aria-label="Zhiva screenshots"
+              aria-pressed="false"
+            >
+              <img
                 loading="lazy"
                 src="assets/scans.svg"
                 alt=""
                 width="600"
-                height="300" />
+                height="300"
+              />
               <span class="shots"
                 ><img
                   loading="lazy"
                   src="assets/work/zhiva.webp"
                   alt="Chest scan with lung segmentation in the Zhiva viewer"
               /></span>
-              <span class="expand" aria-hidden="true">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                >
-                  <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" /></svg></span
-            ></a>
+            </button>
             <p class="mono">Healthcare / Computer vision</p>
             <h3>Zhiva medical image viewer</h3>
             <p>
@@ -182,16 +178,19 @@
             ></a>
           </article>
           <article>
-            <a
+            <button
+              type="button"
               class="preview"
-              aria-label="View Digital Production Office screenshots"
-              href="assets/work/documents.webp"
-              ><img
+              aria-label="Digital Production Office screenshots"
+              aria-pressed="false"
+            >
+              <img
                 loading="lazy"
                 src="assets/film.svg"
                 alt=""
                 width="600"
-                height="300" />
+                height="300"
+              />
               <span class="shots"
                 ><img
                   loading="lazy"
@@ -201,17 +200,7 @@
                   src="assets/work/forms.webp"
                   alt="CrewStart form fields mapped to a production document"
               /></span>
-              <span class="expand" aria-hidden="true">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                >
-                  <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" /></svg></span
-            ></a>
+            </button>
             <p class="mono">Film &amp; television / Web platform</p>
             <h3>Digital Production Office</h3>
             <p>
@@ -226,33 +215,26 @@
             ></a>
           </article>
           <article>
-            <a
+            <button
+              type="button"
               class="preview"
-              aria-label="View Livestock tracking screenshots"
-              href="assets/work/tracking.webp"
-              ><img
+              aria-label="Livestock tracking screenshots"
+              aria-pressed="false"
+            >
+              <img
                 loading="lazy"
                 src="assets/routes.svg"
                 alt=""
                 width="600"
-                height="300" />
+                height="300"
+              />
               <span class="shots"
                 ><img
                   loading="lazy"
                   src="assets/work/tracking.webp"
                   alt="Overhead camera view with tracking boxes and names for seven pigs"
               /></span>
-              <span class="expand" aria-hidden="true">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                >
-                  <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" /></svg></span
-            ></a>
+            </button>
             <p class="mono">Agriculture / Machine learning</p>
             <h3>Livestock tracking</h3>
             <p>
@@ -267,33 +249,26 @@
             ></a>
           </article>
           <article>
-            <a
+            <button
+              type="button"
               class="preview"
-              aria-label="View UASupport screenshots"
-              href="assets/work/uasupport.webp"
-              ><img
+              aria-label="UASupport screenshots"
+              aria-pressed="false"
+            >
+              <img
                 loading="lazy"
                 src="assets/housing.svg"
                 alt=""
                 width="600"
-                height="300" />
+                height="300"
+              />
               <span class="shots"
                 ><img
                   loading="lazy"
                   src="assets/work/uasupport.webp"
                   alt="UASupport map of accommodation offers in Europe"
               /></span>
-              <span class="expand" aria-hidden="true">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                >
-                  <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" /></svg></span
-            ></a>
+            </button>
             <p class="mono">Humanitarian aid / Web platform</p>
             <h3>Refugee accommodation</h3>
             <p>
@@ -476,40 +451,6 @@
         </div>
       </section>
     </main>
-    <dialog id="gallery" aria-labelledby="gallery-title">
-      <div class="gallery-head">
-        <h2 id="gallery-title"></h2>
-        <button
-          type="button"
-          class="close"
-          aria-label="Close screenshot viewer"
-          autofocus
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            stroke="currentColor"
-            stroke-width="1.6"
-            aria-hidden="true"
-          >
-            <path d="M3 3l14 14M17 3 3 17" />
-          </svg>
-        </button>
-      </div>
-      <div class="gallery-image">
-        <img loading="lazy" src="assets/work/zhiva.webp" alt="" />
-      </div>
-      <div class="gallery-foot">
-        <button class="back" aria-label="Previous screenshot">
-          <i class="arrow left"></i>
-        </button>
-        <p aria-live="polite"></p>
-        <button class="forward" aria-label="Next screenshot">
-          <i class="arrow"></i>
-        </button>
-      </div>
-    </dialog>
     <footer>
       <div class="wrap">
         <a href="#top" class="brand"
