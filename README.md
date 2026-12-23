@@ -55,7 +55,7 @@ The project cards show an illustration by default and reveal a real project imag
 
 - [Zhiva medical viewer](https://zhiva.org/products/2021/06/medical-image-viewer) — lung segmentation example.
 - [Sargent-Disc CrewStart](https://www.digitalproductionoffice.com/products-services/crewstart/features/) — document templates and field mapping.
-- [Farm Animal Tracking](https://github.com/burnpiro/farm-animal-tracking/blob/master/assets/emb-space.png) — the project's embedding visualization, avoiding animal photos.
+- [Farm Animal Tracking](https://github.com/burnpiro/erdem.pl/blob/master/content/pages/images/fat-tracking.png) — camera frame with labelled pig tracking boxes.
 - [UASupport](https://github.com/burnpiro/uasupport) — the accommodation map in the project README.
 
 Confirm publication rights for the screenshots before going live. The hero defaults to Wave Ring. The ambient light and particles can be paused and respect the operating system’s reduced motion preference.
