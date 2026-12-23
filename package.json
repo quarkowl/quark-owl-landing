@@ -3,12 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "cf dev",
     "test": "node --test",
-    "check": "npm test && wrangler deploy --dry-run",
-    "deploy": "npm run check && wrangler deploy"
+    "check": "npm test && cf deploy --dry-run",
+    "deploy": "npm test && cf deploy"
   },
   "devDependencies": {
-    "wrangler": "4.177.0"
+    "cf": "^1.4.0",
+    "wrangler": "^4.177.0"
   }
 }

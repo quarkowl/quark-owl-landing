@@ -24,20 +24,23 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname !== "/api/contact") return env.ASSETS.fetch(request);
-    const preview = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+    if (url.hostname !== "quarkowl.fyi") {
+      return request.method === "GET"
+        ? json(200, { preview: true })
+        : fail(403);
+    }
+    // Test credentials always produce a warning and cannot protect a live form.
     if (
-      !preview &&
-      (!env.TURNSTILE_SITE_KEY ||
-        !env.TURNSTILE_SECRET ||
-        !env.CONTACT_TO ||
-        !env.CONTACT_FROM)
+      !env.TURNSTILE_SITE_KEY ||
+      !env.TURNSTILE_SECRET ||
+      /^[123]x0{8}/.test(env.TURNSTILE_SITE_KEY) ||
+      /^[123]x0{8}/.test(env.TURNSTILE_SECRET) ||
+      !env.CONTACT_TO ||
+      !env.CONTACT_FROM
     )
       return fail(503);
     if (request.method === "GET")
-      return json(200, {
-        siteKey: preview ? "1x00000000000000000000AA" : env.TURNSTILE_SITE_KEY,
-        preview,
-      });
+      return json(200, { siteKey: env.TURNSTILE_SITE_KEY, preview: false });
     if (request.method !== "POST") return fail(405);
     if (request.headers.get("origin") !== url.origin) return fail(403);
     if (
@@ -76,9 +79,7 @@ export default {
         {
           method: "POST",
           body: new URLSearchParams({
-            secret: preview
-              ? "1x0000000000000000000000000000000AA"
-              : env.TURNSTILE_SECRET,
+            secret: env.TURNSTILE_SECRET,
             response: token,
           }),
           signal: AbortSignal.timeout(10000),
@@ -87,7 +88,6 @@ export default {
       if (!result.ok) return fail(503);
       const check = await result.json();
       if (!check.success) return fail(403);
-      if (preview) return json(200, { preview: true });
       if (check.hostname !== url.hostname || check.action !== "contact")
         return fail(403);
       await env.EMAIL.send({

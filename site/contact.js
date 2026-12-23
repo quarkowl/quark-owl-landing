@@ -17,7 +17,11 @@ async function init() {
     const config = await fetch("/api/contact");
     if (!config.ok) throw Error();
     const { siteKey, preview } = await config.json();
-    if (preview) report("Local preview. No email will be sent.");
+    if (preview) {
+      widget.hidden = true;
+      report("Local preview. Email is disabled.");
+      return;
+    }
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src =
@@ -72,8 +76,7 @@ form.addEventListener("submit", async (event) => {
       }),
     });
     const result = await response.json();
-    if (result.preview) report("Preview check passed. No email was sent.");
-    else if (response.ok && result.ok) {
+    if (response.ok && result.ok) {
       report("Thanks for getting in touch. Your message has been sent.");
       form.reset();
     } else if (response.status === 403)

@@ -11,16 +11,15 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Wrangler. On localhost or 127.0.0.1 the form uses [Cloudflare's test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/). It calls Siteverify and confirms a preview check without sending mail. The widget needs internet access. Test keys cannot deliver email.
+Open the local address printed by the Cloudflare CLI. Local previews disable delivery and do not render a test CAPTCHA. Only [quarkowl.fyi](https://quarkowl.fyi/) accepts contact requests.
 
-`npm run check` runs the Node tests and a Wrangler deployment dry run. GitHub Actions runs these checks on pushes and pull requests. No push publishes the site.
+`npm run check` runs the Node tests and a Cloudflare deployment dry run. GitHub Actions runs those checks on pushes and pull requests. Deployments are explicit.
 
-## Configure Cloudflare
+## Production
 
-1. Sign in to the target account with `npx wrangler login` and check the account using `npx wrangler whoami`. Confirm that the Worker name in `wrangler.jsonc` is available or belongs to this site.
-2. In [Email Service](https://developers.cloudflare.com/email-service/get-started/send-emails/), onboard a sending domain. A dedicated sending subdomain is useful when the main domain already handles corporate mail. Review DNS changes and preserve existing mail records. Add the notification inbox as a destination address and complete its email verification. Free sending is limited to verified destinations.
-3. Create a [managed Turnstile widget](https://developers.cloudflare.com/turnstile/get-started/widget-management/dashboard/) for quarkowl.com and each actual serving hostname. Include the staging Worker hostname if testing there. No local hostname is needed.
-4. Create a private JSON file outside `site/` and outside version control, such as `.env.production.json` in this repository root. Set the four values below. Only the public site key is returned to browsers.
+Use `npx cf auth login` if needed, then confirm the correct account with `npx cf auth whoami`. The project uses Cloudflare CLI configuration in `cloudflare.config.ts` and serves the `site/` directory specified in `wrangler.config.ts`. Deploy an update with `npm run deploy`. The production hostname is configured in the Worker domains list. The workers.dev URL is disabled.
+
+The contact endpoint requires four Cloudflare secrets. To set up a new environment or rotate them, create a private JSON file outside `site/` and version control, such as `.env.production.json` at the project root. Use the managed Turnstile widget for quarkowl.fyi and the verified [Email Service](https://developers.cloudflare.com/email-service/get-started/send-emails/) destination. The sending domain is notify.quarkowl.fyi. Only the public widget key is returned to browsers.
 
 ```json
 {
@@ -31,15 +30,13 @@ Open the local address printed by Wrangler. On localhost or 127.0.0.1 the form u
 }
 ```
 
-## Publish when approved
+## Deploy with new secrets
 
 ```sh
 npm run deploy -- --secrets-file .env.production.json
 ```
 
-This runs checks and deploys the assets, Worker and secrets together. The site has no domain routes configured in source. Confirm the preview on the Worker hostname before attaching the production domain. Use one authorised test message to check delivery and Reply-To. Check the privacy notice, legal terms and retention commitments with the company before launch.
-
-When ready, attach quarkowl.com as a Worker custom domain and confirm HTTPS, redirects, contact delivery and the 404 page. Keep the previous host and a record of its DNS settings until cutover is verified. Roll back a Worker release via the deployment history or restore prior DNS for the old host.
+Check HTTPS, the canonical links, the 404 response and the live form after deployment. For a domain change, also update the allowed hostname in the Worker, the Turnstile widget, metadata, sitemap, robots.txt and tests. Roll back via Cloudflare deployment history.
 
 ## Contact handling
 

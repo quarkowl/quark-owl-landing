@@ -4,3 +4,7 @@ node_modules/
 .env*
 .DS_Store
 *.log
+
+!.dev.vars.example
+!.env.example
+.cloudflare/

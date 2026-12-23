@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import worker from "../worker.js";
 import { readFileSync, existsSync } from "node:fs";
 
-const origin = "https://quarkowl.com";
+const origin = "https://quarkowl.fyi";
 const from = "web@example.net",
   to = "inbox@example.org";
 const payload = {
@@ -36,7 +36,7 @@ function setup(t, verification = {}) {
     assert.equal(options.body.get("response"), payload.token);
     return Response.json({
       success: true,
-      hostname: "quarkowl.com",
+      hostname: "quarkowl.fyi",
       action: "contact",
       ...verification,
     });
@@ -142,4 +142,28 @@ test("local HTML links and assets resolve, and no email addresses are published"
         );
     }
   }
+});
+
+test("test credentials are never served on the public site", async (t) => {
+  for (const key of ["TURNSTILE_SITE_KEY", "TURNSTILE_SECRET"]) {
+    const { env, sent, post } = setup(t);
+    env[key] = "1x00000000000000000000AA";
+    const response = await worker.fetch(
+      new Request(origin + "/api/contact"),
+      env,
+    );
+    assert.equal(response.status, 503);
+    assert.equal((await post()).status, 503);
+    assert.equal(sent.length, 0);
+  }
+});
+test("local previews have no CAPTCHA widget or email delivery", async (t) => {
+  const { env } = setup(t);
+  const endpoint = "http://localhost:8795/api/contact";
+  const response = await worker.fetch(new Request(endpoint), env);
+  assert.deepEqual(await response.json(), { preview: true });
+  assert.equal(
+    (await worker.fetch(new Request(endpoint, { method: "POST" }), env)).status,
+    403,
+  );
 });
