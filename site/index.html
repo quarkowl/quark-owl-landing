@@ -14,10 +14,7 @@
       property="og:title"
       content="QuarkOwl — Software engineering &amp; applied AI"
     />
-    <meta
-      property="og:image"
-      content="https://quarkowl.com/assets/field-1.webp"
-    />
+    <meta property="og:image" content="https://quarkowl.com/assets/wave.webp" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://quarkowl.com/" />
     <link rel="icon" href="assets/logo.svg" />
@@ -81,6 +78,7 @@
             </div>
           </div>
           <figure class="visual" aria-label="Mathematical forms">
+            <div class="aura" aria-hidden="true"></div>
             <div class="field">
               <img
                 id="shape"
@@ -88,7 +86,7 @@
                 width="1450"
                 height="1222"
                 fetchpriority="high"
-                src="assets/field-1.webp"
+                src="assets/wave.webp"
               />
             </div>
             <div class="crosses" aria-hidden="true">
@@ -100,12 +98,29 @@
               </button>
               <span aria-live="polite" aria-atomic="true"
                 ><span id="fig">Fig. 01</span> <span class="slash">/</span>
-                <span id="caption">Trefoil knot</span></span
+                <span id="caption">Wave ring</span></span
               >
               <button aria-label="Next shape" class="next">
                 <i class="arrow"></i>
               </button>
             </figcaption>
+            <button
+              hidden
+              type="button"
+              class="motion"
+              aria-label="Pause background motion"
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path class="pause" d="M4 2h2.5v12H4zm5.5 0H12v12H9.5z" />
+                <path class="play" d="M4 2l10 6-10 6z" />
+              </svg>
+            </button>
           </figure>
         </div>
       </section>
@@ -123,15 +138,36 @@
       <section id="work" class="wrap section">
         <p class="label">Portfolio</p>
         <h2>Selected work<span>.</span></h2>
+        <p class="view-hint">Select a project image to view the screenshots.</p>
         <div class="portfolio">
           <article>
-            <img
-              loading="lazy"
-              src="assets/scans.svg"
-              alt=""
-              width="600"
-              height="300"
-            />
+            <a
+              class="preview"
+              aria-label="View Zhiva screenshots"
+              href="assets/work/zhiva.webp"
+              ><img
+                loading="lazy"
+                src="assets/scans.svg"
+                alt=""
+                width="600"
+                height="300" />
+              <span class="shots"
+                ><img
+                  loading="lazy"
+                  src="assets/work/zhiva.webp"
+                  alt="Chest scan with lung segmentation in the Zhiva viewer"
+              /></span>
+              <span class="expand" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                >
+                  <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" /></svg></span
+            ></a>
             <p class="mono">Healthcare / Computer vision</p>
             <h3>Zhiva medical image viewer</h3>
             <p>
@@ -144,35 +180,83 @@
             ></a>
           </article>
           <article>
-            <img
-              loading="lazy"
-              src="assets/film.svg"
-              alt=""
-              width="600"
-              height="300"
-            />
+            <a
+              class="preview"
+              aria-label="View Digital Production Office screenshots"
+              href="assets/work/documents.webp"
+              ><img
+                loading="lazy"
+                src="assets/film.svg"
+                alt=""
+                width="600"
+                height="300" />
+              <span class="shots"
+                ><img
+                  loading="lazy"
+                  src="assets/work/documents.webp"
+                  alt="CrewStart contract templates" /><img
+                  loading="lazy"
+                  src="assets/work/forms.webp"
+                  alt="CrewStart form fields mapped to a production document"
+              /></span>
+              <span class="expand" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                >
+                  <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" /></svg></span
+            ></a>
             <p class="mono">Film &amp; television / Web platform</p>
             <h3>Digital Production Office</h3>
             <p>
-              Film crews need to know when a schedule changes and who it
-              affects. We brought call sheets, budgets and production assets
-              together so departments can work from the same plan.
+              We contributed to Sargent-Disc’s production platform for film and
+              TV. With CrewStart, teams can prepare contracts, collect crew
+              details and send paperwork for approval.
             </p>
+            <a
+              class="textlink"
+              href="https://www.digitalproductionoffice.com/products-services/crewstart/features/"
+              >Explore CrewStart <i class="arrow ne"></i
+            ></a>
           </article>
           <article>
-            <img
-              loading="lazy"
-              src="assets/routes.svg"
-              alt=""
-              width="600"
-              height="300"
-            />
+            <a
+              class="preview"
+              aria-label="View Livestock tracking screenshots"
+              href="assets/work/embeddings.png"
+              ><img
+                loading="lazy"
+                src="assets/routes.svg"
+                alt=""
+                width="600"
+                height="300" />
+              <span class="shots"
+                ><img
+                  loading="lazy"
+                  src="assets/work/embeddings.png"
+                  alt="Embedding Projector view of the tracking model’s feature clusters"
+              /></span>
+              <span class="expand" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                >
+                  <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" /></svg></span
+            ></a>
             <p class="mono">Agriculture / Machine learning</p>
             <h3>Livestock tracking</h3>
             <p>
-              We built a computer vision system that tracks individual animals
-              across farm cameras. It flags unusual behaviour so farmers know
-              where to look first.
+              We built a computer vision system to track individual animals on
+              video. The model learns visual features that help it recognise the
+              same animal across frames.
             </p>
             <a
               class="textlink"
@@ -181,19 +265,39 @@
             ></a>
           </article>
           <article>
-            <img
-              loading="lazy"
-              src="assets/housing.svg"
-              alt=""
-              width="600"
-              height="300"
-            />
+            <a
+              class="preview"
+              aria-label="View UASupport screenshots"
+              href="assets/work/uasupport.webp"
+              ><img
+                loading="lazy"
+                src="assets/housing.svg"
+                alt=""
+                width="600"
+                height="300" />
+              <span class="shots"
+                ><img
+                  loading="lazy"
+                  src="assets/work/uasupport.webp"
+                  alt="UASupport map of accommodation offers in Europe"
+              /></span>
+              <span class="expand" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                >
+                  <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" /></svg></span
+            ></a>
             <p class="mono">Humanitarian aid / Web platform</p>
             <h3>Refugee accommodation</h3>
             <p>
-              We built a platform to match displaced families with volunteer
-              hosts. Caseworkers can review applications, check eligibility and
-              follow each placement through to confirmation.
+              We built UASupport to help families fleeing Ukraine find a place
+              to stay. An interactive map brought accommodation offers from
+              volunteer hosts across Europe into one search.
             </p>
             <a
               class="textlink"
@@ -370,6 +474,40 @@
         </div>
       </section>
     </main>
+    <dialog id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-head">
+        <h2 id="gallery-title"></h2>
+        <button
+          type="button"
+          class="close"
+          aria-label="Close screenshot viewer"
+          autofocus
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M3 3l14 14M17 3 3 17" />
+          </svg>
+        </button>
+      </div>
+      <div class="gallery-image">
+        <img loading="lazy" src="assets/work/zhiva.webp" alt="" />
+      </div>
+      <div class="gallery-foot">
+        <button class="back" aria-label="Previous screenshot">
+          <i class="arrow left"></i>
+        </button>
+        <p aria-live="polite"></p>
+        <button class="forward" aria-label="Next screenshot">
+          <i class="arrow"></i>
+        </button>
+      </div>
+    </dialog>
     <footer>
       <div class="wrap">
         <a href="#top" class="brand"

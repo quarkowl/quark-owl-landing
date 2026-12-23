@@ -48,3 +48,14 @@ The form posts JSON to the same origin. The Worker caps request size, validates 
 ## Design assets
 
 The original QuarkOwl logo is unchanged. The three mathematical forms are pre-rendered particle graphics. Original SVG diagrams illustrate each project. Technology marks are from Simple Icons and belong to their respective owners. Geist and IBM Plex Mono are self-hosted with their licences in `site/assets/fonts/`.
+
+### Selected work
+
+The project cards show an illustration by default and reveal a real project image on hover or keyboard focus. Tap or click the image for the full gallery. Arrow keys switch images and Escape closes it. Product screenshots and project graphics are bundled locally in `site/assets/work/`.
+
+- [Zhiva medical viewer](https://zhiva.org/products/2021/06/medical-image-viewer) — lung segmentation example.
+- [Sargent-Disc CrewStart](https://www.digitalproductionoffice.com/products-services/crewstart/features/) — document templates and field mapping.
+- [Farm Animal Tracking](https://github.com/burnpiro/farm-animal-tracking/blob/master/assets/emb-space.png) — the project's embedding visualization, avoiding animal photos.
+- [UASupport](https://github.com/burnpiro/uasupport) — the accommodation map in the project README.
+
+Confirm publication rights for the screenshots before going live. The hero defaults to Wave Ring. The ambient light and particles can be paused and respect the operating system’s reduced motion preference.

@@ -435,8 +435,12 @@ h3 {
   grid-template-columns: repeat(2, 1fr);
   gap: 68px 4%;
 }
-.portfolio article > img {
+.preview {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
   width: 100%;
+  aspect-ratio: 2;
   height: auto;
   display: block;
   border: 1px solid #ffffff1c;
@@ -848,7 +852,7 @@ footer span {
   .split > * + * {
     margin-top: 54px;
   }
-  .portfolio article > img {
+  .preview {
     margin-bottom: 20px;
   }
   h2,
@@ -951,5 +955,255 @@ footer span {
   }
   * {
     transition: none !important;
+  }
+}
+
+/* Diffuse colour and two sparse layers of drifting light behind the figure. */
+.aura,
+.aura:before,
+.aura:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.aura {
+  background:
+    radial-gradient(ellipse 40% 35% at 30% 32%, #8335ff40, transparent),
+    radial-gradient(ellipse 40% 39% at 75% 63%, #00c7ff29, transparent);
+  mask-image: radial-gradient(
+    ellipse closest-side,
+    black 50%,
+    transparent 112%
+  );
+}
+.aura:before,
+.aura:after {
+  content: "";
+  background-image:
+    radial-gradient(circle, #b3bafe 1px, transparent 1.5px),
+    radial-gradient(circle, #56dafb 1px, transparent 1.4px),
+    radial-gradient(circle, #b88aff 0.8px, transparent 1px);
+  background-size:
+    123px 153px,
+    179px 223px,
+    83px 91px;
+  background-position:
+    44px 29px,
+    38px 60px,
+    0 0;
+  opacity: 0.42;
+}
+.aura:after {
+  background-position:
+    10px 12px,
+    2px 13px,
+    26px 23px;
+  opacity: 0.25;
+}
+@keyframes breathe {
+  from {
+    opacity: 0.42;
+    transform: translate(-2%, 1%);
+  }
+  to {
+    opacity: 0.93;
+    transform: translate(3%, -2%);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translate(9px, -36px);
+    opacity: 0.65;
+  }
+}
+.motion {
+  position: absolute;
+  bottom: 5.6%;
+  right: -10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #929bba;
+}
+.motion:hover {
+  color: white;
+}
+.motion .play,
+.paused .pause {
+  display: none;
+}
+.paused .play {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aura {
+    animation: breathe 10s ease-in-out infinite alternate;
+  }
+  .aura:before {
+    animation: drift 13s ease-in-out infinite alternate;
+  }
+  .aura:after {
+    animation: drift 17s ease-in-out -6s infinite alternate-reverse;
+  }
+  .paused .aura,
+  .paused .aura:before,
+  .paused .aura:after {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion {
+    display: none;
+  }
+  .aura {
+    opacity: 0.5;
+  }
+}
+@media (max-width: 760px) {
+  .motion {
+    bottom: 2px;
+  }
+}
+@media (max-width: 420px) {
+  .visual figcaption {
+    left: 46%;
+    gap: 2px;
+  }
+  figcaption > span {
+    min-width: 153px;
+    letter-spacing: 0.03em;
+  }
+  .motion {
+    right: -6px;
+  }
+}
+.view-hint {
+  margin: -32px 0 33px;
+  font-size: 16px;
+}
+.preview > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.shots,
+.expand {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.shots {
+  inset: 0;
+  gap: 1%;
+  background: radial-gradient(ellipse at center, #202849, #090c19);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.shots img {
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-width: 0;
+}
+.shots img:not(:only-child) {
+  max-width: 49%;
+}
+.expand {
+  bottom: 12px;
+  right: 12px;
+  width: 35px;
+  height: 35px;
+  color: #eef0ff;
+  background: #0a0e1dcc;
+  border: 1px solid #939ac35e;
+  border-radius: 8px;
+}
+@media (hover: hover) {
+  .portfolio article:hover .shots {
+    opacity: 1;
+  }
+}
+.preview:focus-visible .shots {
+  opacity: 1;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+#gallery {
+  background: #0d101e;
+  color: inherit;
+  border: 1px solid #34374b;
+  border-radius: 16px;
+  padding: 0;
+  width: min(1050px, 94vw);
+  max-width: none;
+  max-height: 95dvh;
+}
+#gallery::backdrop {
+  background: #03040bd9;
+  backdrop-filter: blur(9px);
+}
+.gallery-head,
+.gallery-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 20px;
+}
+.gallery-head h2 {
+  font-size: clamp(18px, 2vw, 25px);
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+#gallery button {
+  border-radius: 50%;
+  border: 1px solid #34374b;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+#gallery button:hover {
+  background: #252c4c;
+  color: var(--cyan);
+}
+.gallery-image {
+  display: grid;
+  place-items: center;
+  background: #060710;
+}
+.gallery-image img {
+  display: block;
+  width: 100%;
+  height: min(61dvh, 620px);
+  object-fit: contain;
+}
+.gallery-foot p {
+  font-size: 15px;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .view-hint {
+    margin: -12px 0 22px;
+    font-size: 14px;
+  }
+  .gallery-foot,
+  .gallery-head {
+    padding: 12px;
+    gap: 10px;
+  }
+  .gallery-foot p {
+    font-size: 13px;
+  }
+  .gallery-image img {
+    height: min(85vw, 55dvh);
+  }
+  .expand {
+    bottom: 8px;
+    right: 8px;
   }
 }
