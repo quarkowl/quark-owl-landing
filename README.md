@@ -58,4 +58,4 @@ The project cards show an illustration by default and reveal a real project imag
 - [Farm Animal Tracking](https://github.com/burnpiro/erdem.pl/blob/master/content/pages/images/fat-tracking.png) — camera frame with labelled pig tracking boxes.
 - [UASupport](https://github.com/burnpiro/uasupport) — the accommodation map in the project README.
 
-Confirm publication rights for the screenshots before going live. The hero defaults to Wave Ring. The ambient light and particles can be paused and respect the operating system’s reduced motion preference.
+Confirm publication rights for the screenshots before going live. The hero defaults to Wave Ring. The site-wide animated curves and points of light run on a local canvas. The hero pause control stops both the canvas and the glow behind Wave Ring. Motion also stops in background tabs and respects the system’s reduced motion preference.

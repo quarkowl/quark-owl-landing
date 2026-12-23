@@ -38,16 +38,6 @@ document.querySelector(".prev").onclick = () => cycle(-1);
 document.querySelector(".next").onclick = () => cycle(1);
 document.querySelector("figcaption").hidden = false;
 
-const motion = document.querySelector(".motion");
-motion.hidden = false;
-motion.onclick = () => {
-  const paused = document.querySelector(".visual").classList.toggle("paused");
-  motion.setAttribute(
-    "aria-label",
-    paused ? "Resume background motion" : "Pause background motion",
-  );
-};
-
 const gallery = document.querySelector("#gallery");
 const slides = [...document.querySelectorAll(".shots img")];
 const showSlide = (index) => {
