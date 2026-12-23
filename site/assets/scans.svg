@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="none">
+ <defs>
+ <radialGradient id="bg"><stop stop-color="#955bff" stop-opacity=".28"/><stop offset="1" stop-color="#5d9dff" stop-opacity=".055"/></radialGradient>
+ <linearGradient id="line" x2="1" y2=".3"><stop stop-color="#955bff"/><stop offset=".52" stop-color="#dde8ff"/><stop offset="1" stop-color="#5d9dff"/></linearGradient>
+ <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path stroke="#a8aefa" stroke-opacity=".09" d="M30 0H0V30"/></pattern>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+ </defs>
+ <path fill="#090c19" d="M0 0h600v300H0z"/><path fill="url(#bg)" d="M0 0h600v300H0z"/>
+ <path fill="url(#grid)" d="M0 0h600v300H0z"/>
+ <g id="art" stroke="url(#line)"><defs><g id="pane"><rect x="-103" y="-100" width="206" height="200" rx="12" stroke-width="1.5" fill="#1f1740" fill-opacity=".57"/><circle r="77" stroke-dasharray="2 3"/><path d="M-91 0H91M0 -88V88" stroke="#b398f8" stroke-opacity=".5"/><g id="lung"><path d="M-7 32Q-5 54 -42 47C-84 39 -51 -57 -26 -57Q-9 -58 -9 -19Z" fill="#8c6cff" fill-opacity=".24"/><path d="M-2 -22L-26 -9L-43 -19M-26 -9L-38 7L-35 27M-45 -8L-26 -9L-18 17M-50 18L-38 7"/></g><use href="#lung" transform="scale(-1 1)"/></g></defs><use href="#pane" transform="translate(173 180) matrix(.7 .28 0 .95 0 0)" opacity="0.16"/><use href="#pane" transform="translate(204 173) matrix(.7 .28 0 .95 0 0)" opacity="0.255"/><use href="#pane" transform="translate(235 166) matrix(.7 .28 0 .95 0 0)" opacity="0.35"/><use href="#pane" transform="translate(266 159) matrix(.7 .28 0 .95 0 0)" opacity="0.44500000000000006"/><use href="#pane" transform="translate(297 152) matrix(.7 .28 0 .95 0 0)" opacity="0.54"/><use href="#pane" transform="translate(328 145) matrix(.7 .28 0 .95 0 0)" opacity="0.635"/><use href="#pane" transform="translate(359 138) matrix(.7 .28 0 .95 0 0)" opacity="0.7300000000000001"/><use href="#pane" transform="translate(390 131) matrix(.7 .28 0 .95 0 0)" opacity="0.8250000000000001"/><use href="#pane" transform="translate(421 124) matrix(.7 .28 0 .95 0 0)" opacity="0.92"/></g>
+ <use href="#art" filter="url(#glow)" opacity=".65"/>
+ <path stroke="#959eca" d="M22 36V22h14m528 0h14v14M22 264v14h14m528 0h14v-14"/>
+ </svg>

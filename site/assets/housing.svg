@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="none">
+ <defs>
+ <radialGradient id="bg"><stop stop-color="#975cec" stop-opacity=".28"/><stop offset="1" stop-color="#619afa" stop-opacity=".055"/></radialGradient>
+ <linearGradient id="line" x2="1" y2=".3"><stop stop-color="#975cec"/><stop offset=".52" stop-color="#dde8ff"/><stop offset="1" stop-color="#619afa"/></linearGradient>
+ <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path stroke="#a8aefa" stroke-opacity=".09" d="M30 0H0V30"/></pattern>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+ </defs>
+ <path fill="#090c19" d="M0 0h600v300H0z"/><path fill="url(#bg)" d="M0 0h600v300H0z"/>
+ <path fill="url(#grid)" d="M0 0h600v300H0z"/>
+ <g id="art" stroke="url(#line)"><defs><g id="home" stroke-width="1.25"><path d="M-38 0V-45L0 -81 38 -45V0L0 19Z" fill="#181435"/><path d="M-38 -45L0 -26 38 -45M0 -26V19M-20 -36L18 -72M-22 8V-19L-12 -14V13M12 -15L26 -22V-8L12 -1Z"/></g></defs><path stroke-opacity=".27" d="M-70 145l380 190M-70 155l380 -190"/><path stroke-opacity=".27" d="M-40 130l380 190M-40 170l380 -190"/><path stroke-opacity=".27" d="M-10 115l380 190M-10 185l380 -190"/><path stroke-opacity=".27" d="M20 100l380 190M20 200l380 -190"/><path stroke-opacity=".27" d="M50 85l380 190M50 215l380 -190"/><path stroke-opacity=".27" d="M80 70l380 190M80 230l380 -190"/><path stroke-opacity=".27" d="M110 55l380 190M110 245l380 -190"/><path stroke-opacity=".27" d="M140 40l380 190M140 260l380 -190"/><path stroke-opacity=".27" d="M170 25l380 190M170 275l380 -190"/><path stroke-opacity=".27" d="M200 10l380 190M200 290l380 -190"/><path stroke-opacity=".27" d="M230 -5l380 190M230 305l380 -190"/><path stroke-opacity=".27" d="M260 -20l380 190M260 320l380 -190"/><path stroke-opacity=".27" d="M290 -35l380 190M290 335l380 -190"/><use href="#home" x="300" y="112"/><use href="#home" x="176" y="174"/><use href="#home" x="424" y="174"/><use href="#home" x="300" y="236"/><path stroke-width="2" d="M176 194l124 62 124-62M232 164l68-34 68 34" stroke-dasharray="4 4"/></g>
+ <use href="#art" filter="url(#glow)" opacity=".65"/>
+ <path stroke="#959eca" d="M22 36V22h14m528 0h14v14M22 264v14h14m528 0h14v-14"/>
+ </svg>
